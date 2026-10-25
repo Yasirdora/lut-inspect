@@ -1,0 +1,18 @@
+{
+  "name": "@yasirdora/lut-inspect",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Line-level diagnostics for .cube lookup tables.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "bin": { "lut-inspect": "./bin/lut-inspect.mjs" },
+  "files": ["dist", "bin", "README.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": { "typescript": "5.9.3" },
+  "engines": { "node": ">=22" }
+}
