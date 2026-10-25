@@ -5,14 +5,31 @@
   "description": "Line-level diagnostics for .cube lookup tables.",
   "type": "module",
   "sideEffects": false,
-  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
-  "bin": { "lut-inspect": "./bin/lut-inspect.mjs" },
-  "files": ["dist", "bin", "README.md"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "lut-inspect": "./bin/lut-inspect.mjs"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "README.md",
+    "docs/design.md"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "npm run build && node --test test/*.test.mjs",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "verify": "node scripts/verify-package.mjs"
   },
-  "devDependencies": { "typescript": "5.9.3" },
-  "engines": { "node": ">=22" }
+  "devDependencies": {
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
 }
